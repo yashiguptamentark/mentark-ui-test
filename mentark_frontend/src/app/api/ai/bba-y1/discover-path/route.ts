@@ -1,0 +1,268 @@
+/**
+ * API Route: BBA Y1 AI Career Path Discovery
+ * 
+ * Multi-model AI discovery for BBA Y1 career paths
+ * Strategy: OpenAI (primary) → Gemini (fallback) → Static (fallback)
+ */
+
+import { NextRequest, NextResponse } from 'next/server';
+import { 
+  buildBBAY1DiscoveryContext, 
+  generateBBAY1DiscoveryPrompt,
+  parseAIDiscoveryResponse,
+  getDiscoveryOrFallback,
+  filterAIDiscovery,
+  type BBAY1AIPathDiscovery,
+} from '@/lib/analytics/bba-y1-ai-discovery';
+import { BBAY1CareerPathId } from '@/lib/analytics/bba-y1-analytics';
+import { logger } from '@/lib/utils/logger';
+import { rateLimitMiddleware, RATE_LIMITS } from '@/lib/middleware/rateLimit';
+import { generateCacheKeyWithHash, warmCache } from '@/lib/redis/cacheUtils';
+
+export const maxDuration = 30;
+
+// Type-safe validation array
+const VALID_PATH_IDS: BBAY1CareerPathId[] = [
+  'corporate_management',
+  'marketing_brand_roles',
+  'sales_growth',
+  'consulting_advisory',
+  'startup_early_stage',
+  'operations_program_mgmt',
+  'hr_management',
+  'safe_corporate',
+];
+
+async function callOpenAI(prompt: string): Promise<BBAY1AIPathDiscovery | null> {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) return null;
+
+  // Updated: Replaced gpt-4-turbo with gpt-4o
+  const models = ['gpt-4o-mini', 'gpt-4o'];
+  
+  for (const model of models) {
+    try {
+      const response = await fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model: model,
+          messages: [
+            {
+              role: 'system',
+              content: 'You are a Career Path Advisor helping BBA Year 1 students understand early career exploration paths in India. Return ONLY valid JSON, no markdown, no explanations. Be factual, neutral, and avoid motivational language.'
+            },
+            {
+              role: 'user',
+              content: prompt
+            }
+          ],
+          temperature: 0.7,
+          max_tokens: 2000,
+          response_format: { type: 'json_object' }
+        })
+      });
+
+      if (!response.ok) {
+        logger.warn(`OpenAI ${model} failed`, { error: response.statusText });
+        continue;
+      }
+
+      const data = await response.json();
+      const content = data.choices?.[0]?.message?.content;
+      if (!content) continue;
+
+      // Parse JSON
+      let parsed: any;
+      try {
+        parsed = typeof content === 'string' ? JSON.parse(content) : content;
+      } catch {
+        const jsonMatch = content.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+          parsed = JSON.parse(jsonMatch[0]);
+        } else {
+          continue;
+        }
+      }
+
+      // Validate and parse
+      const discovery = parseAIDiscoveryResponse(JSON.stringify(parsed));
+      if (discovery) {
+        return filterAIDiscovery(discovery);
+      }
+    } catch (error) {
+      logger.warn(`OpenAI ${model} error`, { error: error instanceof Error ? error.message : String(error) });
+      continue;
+    }
+  }
+
+  return null;
+}
+
+async function callGemini(prompt: string): Promise<BBAY1AIPathDiscovery | null> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return null;
+
+  try {
+    // Updated: Migrated from gemini-pro (legacy) to gemini-2.5-flash (current, cost-effective)
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        contents: [{
+          parts: [{
+            text: prompt
+          }]
+        }],
+        generationConfig: {
+          temperature: 0.7,
+          maxOutputTokens: 2000,
+          responseMimeType: 'application/json',
+        }
+      })
+    });
+
+    if (!response.ok) {
+      logger.warn('Gemini failed', { error: response.statusText });
+      return null;
+    }
+
+    const data = await response.json();
+    const content = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!content) return null;
+
+    // Parse JSON
+    let parsed: any;
+    try {
+      parsed = typeof content === 'string' ? JSON.parse(content) : content;
+    } catch {
+      const jsonMatch = content.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        parsed = JSON.parse(jsonMatch[0]);
+      } else {
+        return null;
+      }
+    }
+
+    // Validate and parse
+    const discovery = parseAIDiscoveryResponse(JSON.stringify(parsed));
+    if (discovery) {
+      return filterAIDiscovery(discovery);
+    }
+  } catch (error) {
+    logger.warn('Gemini error', { error: error instanceof Error ? error.message : String(error) });
+  }
+
+  return null;
+}
+
+export async function POST(request: NextRequest) {
+  // Rate limiting: 10 requests per minute
+  const rateLimitConfig = RATE_LIMITS['ai-discover-category'];
+  const rateLimitResult = await rateLimitMiddleware(request, rateLimitConfig.limit, rateLimitConfig.windowSeconds, {
+    endpoint: 'ai-discover-category',
+    strategy: rateLimitConfig.strategy,
+  });
+
+  if (rateLimitResult) {
+    return rateLimitResult;
+  }
+
+  let pathId: BBAY1CareerPathId | null = null;
+  let indices: any = null;
+  let signals: any = null;
+  let fitScore: number = 0;
+  let alignment: 'strong' | 'moderate' | 'exploratory' = 'exploratory';
+  let blocked: boolean = false;
+
+  try {
+    const body = await request.json();
+    pathId = body.pathId;
+    indices = body.indices;
+    signals = body.signals;
+    fitScore = body.fitScore || 0;
+    alignment = body.alignment || 'exploratory';
+    blocked = body.blocked || false;
+
+    if (!pathId || !indices || !signals) {
+      return NextResponse.json(
+        { error: 'Missing required fields: pathId, indices, signals' },
+        { status: 400 }
+      );
+    }
+
+    if (!VALID_PATH_IDS.includes(pathId)) {
+      return NextResponse.json(
+        { error: 'Invalid pathId' },
+        { status: 400 }
+      );
+    }
+
+    // TypeScript type narrowing - pathId is guaranteed to be defined here
+    if (!pathId) {
+      return NextResponse.json(
+        { error: 'pathId is required' },
+        { status: 400 }
+      );
+    }
+    const validPathId: BBAY1CareerPathId = pathId;
+
+    // Cache key includes endpoint, pathId, and request parameters hash (24 hour TTL)
+    const cacheKey = generateCacheKeyWithHash('ai:bba-y1:discover-path', validPathId, indices, signals, fitScore, alignment, blocked ? 'blocked' : 'not-blocked');
+    
+    const result = await warmCache(
+      cacheKey,
+      async () => {
+        // Build context
+        const context = buildBBAY1DiscoveryContext(
+          validPathId,
+          indices,
+          signals,
+          fitScore,
+          alignment,
+          blocked
+        );
+
+        // Generate prompt
+        const prompt = generateBBAY1DiscoveryPrompt(context);
+
+        // Try OpenAI first
+        let discovery = await callOpenAI(prompt);
+        
+        // Fallback to Gemini
+        if (!discovery) {
+          discovery = await callGemini(prompt);
+        }
+
+        // Use fallback if AI fails
+        return getDiscoveryOrFallback(validPathId, discovery);
+      },
+      86400 // 24 hours TTL
+    );
+
+    return NextResponse.json(result, { status: 200 });
+
+  } catch (error) {
+    logger.error('[API] BBA Y1 AI Discovery error', error as Error);
+    
+    // Return fallback on error
+    if (pathId) {
+      const fallback = getDiscoveryOrFallback(pathId, null);
+      return NextResponse.json(fallback, { status: 200 });
+    }
+    
+    return NextResponse.json(
+      { 
+        error: 'Failed to generate AI discovery',
+        message: error instanceof Error ? error.message : 'Unknown error'
+      },
+      { status: 500 }
+    );
+  }
+}
+

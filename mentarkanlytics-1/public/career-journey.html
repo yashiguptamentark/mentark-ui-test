@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Journey</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #fafbfc;
+      color: #2c3e50;
+      line-height: 1.6;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 40px;
+      background: rgba(250, 251, 252, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 219, 227, 0.3);
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #2c3e50;
+    }
+
+    .nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-link {
+      color: #7a8a99;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #2c3e50;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+
+    .page-title {
+      font-size: 48px;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .page-subtitle {
+      font-size: 18px;
+      color: #7a8a99;
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .career-stages {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+    }
+
+    .career-card {
+      background: white;
+      border-radius: 16px;
+      padding: 48px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(212, 219, 227, 0.3);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .career-card:hover {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .card-number {
+      font-size: 14px;
+      font-weight: 600;
+      color: #91a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card-title {
+      font-size: 32px;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 16px;
+    }
+
+    .card-description {
+      font-size: 16px;
+      color: #7a8a99;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .card-skills {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .skills-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skills-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #91a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(91, 124, 153, 0.1);
+      color: #5b7c99;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .card-next {
+      padding-top: 32px;
+      border-top: 1px solid rgba(212, 219, 227, 0.3);
+    }
+
+    .next-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #91a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .next-role {
+      font-size: 20px;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 8px;
+    }
+
+    .next-description {
+      font-size: 15px;
+      color: #7a8a99;
+      line-height: 1.6;
+    }
+
+    .card-button {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 14px 32px;
+      background: rgba(91, 124, 153, 0.1);
+      border: 1px solid rgba(91, 124, 153, 0.3);
+      color: #2c3e50;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .card-button:hover {
+      background: rgba(91, 124, 153, 0.2);
+      border-color: rgba(91, 124, 153, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 40px 24px;
+      }
+
+      .page-title {
+        font-size: 36px;
+      }
+
+      .career-card {
+        padding: 32px;
+      }
+
+      .card-title {
+        font-size: 24px;
+      }
+
+      .header {
+        padding: 16px 24px;
+      }
+
+      .nav {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">CAREER JOURNEY</div>
+    <nav class="nav">
+      <a href="#" class="nav-link">Explore</a>
+      <a href="#" class="nav-link">About</a>
+      <a href="#" class="nav-link">Contact</a>
+    </nav>
+  </div>
+
+  <div class="container">
+    <h1 class="page-title">Your Career Journey</h1>
+    <p class="page-subtitle">A clear path from entry level to leadership</p>
+
+    <div class="career-stages" id="careerStages">
+      <!-- Cards will be inserted here -->
+    </div>
+  </div>
+
+  <script>
+    // Career stages data
+    const careerStages = [
+      {
+        number: '01',
+        title: 'Entry Level Developer',
+        description: 'You\'re just starting your journey, learning the fundamentals of software development. You write code, fix bugs, and collaborate with your team to deliver features.',
+        coreSkills: [
+          'Programming Fundamentals',
+          'Version Control (Git)',
+          'Basic Debugging'
+        ],
+        supportingSkills: [
+          'Code Reviews',
+          'Team Communication',
+          'Time Management'
+        ],
+        nextStep: 'Junior Developer',
+        nextStepDescription: 'As you gain experience, you\'ll take on more independent work and start contributing to larger features.',
+        skillsToDevelop: [
+          {
+            skill: 'System Design Basics',
+            why: 'Understanding how different parts of a system work together becomes essential for building features independently.'
+          },
+          {
+            skill: 'Code Quality Practices',
+            why: 'Writing maintainable, testable code helps you contribute more effectively to team projects.'
+          }
+        ]
+      },
+      {
+        number: '02',
+        title: 'Junior Developer',
+        description: 'You\'re building features independently and contributing to team discussions. You understand the codebase and can work on medium-complexity tasks.',
+        coreSkills: [
+          'Feature Development',
+          'Code Architecture',
+          'Testing & QA'
+        ],
+        supportingSkills: [
+          'Code Reviews',
+          'Documentation',
+          'Mentoring New Developers'
+        ],
+        nextStep: 'Mid-Level Developer',
+        nextStepDescription: 'You\'ll start owning larger features and begin to influence technical decisions within your team.',
+        skillsToDevelop: [
+          {
+            skill: 'Domain Expertise',
+            why: 'Deep understanding of your product domain helps you make better technical decisions.'
+          },
+          {
+            skill: 'Performance Optimization',
+            why: 'Identifying and solving performance bottlenecks becomes increasingly important.'
+          }
+        ]
+      },
+      {
+        number: '03',
+        title: 'Mid-Level Developer',
+        description: 'You own significant features and contribute to technical architecture decisions. You mentor junior developers and help shape team processes.',
+        coreSkills: [
+          'System Design',
+          'Performance Optimization',
+          'Technical Leadership'
+        ],
+        supportingSkills: [
+          'Mentorship',
+          'Cross-Team Collaboration',
+          'Technical Documentation'
+        ],
+        nextStep: 'Senior Developer',
+        nextStepDescription: 'You\'ll influence decisions across multiple teams and take on more complex, high-impact projects.',
+        skillsToDevelop: [
+          {
+            skill: 'System Design at Scale',
+            why: 'Designing systems that can handle growth and complexity is key to senior-level impact.'
+          },
+          {
+            skill: 'Technical Strategy',
+            why: 'Thinking beyond individual features to long-term technical vision becomes essential.'
+          }
+        ]
+      },
+      {
+        number: '04',
+        title: 'Senior Developer',
+        description: 'You design and build scalable systems for high-traffic applications. You work across databases, APIs, and infrastructure. Your technical decisions impact multiple teams and product areas.',
+        coreSkills: [
+          'Distributed Systems Architecture',
+          'Database Optimization',
+          'API Design'
+        ],
+        supportingSkills: [
+          'Code Review & Mentorship',
+          'Incident Response',
+          'Technical Strategy'
+        ],
+        nextStep: 'Staff Engineer or Engineering Manager',
+        nextStepDescription: 'From here, many move toward either deeper technical leadership or people management.',
+        skillsToDevelop: [
+          {
+            skill: 'System Design at Scale',
+            why: 'Staff engineers design systems that affect entire organizations.'
+          },
+          {
+            skill: 'Cross-Team Communication',
+            why: 'Influence without authority becomes essential at senior levels.'
+          }
+        ]
+      },
+      {
+        number: '05',
+        title: 'Staff Engineer',
+        description: 'You set technical direction for major initiatives across the organization. You design systems that serve entire product lines and mentor senior engineers. Your work influences business strategy.',
+        coreSkills: [
+          'Technical Architecture',
+          'Organizational Impact',
+          'Complex Problem Solving'
+        ],
+        supportingSkills: [
+          'Executive Communication',
+          'Technical Mentorship',
+          'Strategic Planning'
+        ],
+        nextStep: 'Principal Engineer or Director of Engineering',
+        nextStepDescription: 'The path continues toward either ultimate technical leadership or senior management roles.',
+        skillsToDevelop: [
+          {
+            skill: 'Organizational Design',
+            why: 'Understanding how to structure teams and systems for maximum impact at scale.'
+          },
+          {
+            skill: 'Business-Technical Translation',
+            why: 'Translating business needs into technical strategy becomes increasingly important.'
+          }
+        ]
+      },
+      {
+        number: '06',
+        title: 'Senior Product Leader',
+        description: 'You combine deep technical expertise with product vision. You lead cross-functional initiatives that shape the direction of products and teams. Your decisions balance technical excellence with business outcomes.',
+        coreSkills: [
+          'Product Strategy',
+          'Technical Leadership',
+          'Stakeholder Management'
+        ],
+        supportingSkills: [
+          'Team Building',
+          'Business Acumen',
+          'Long-Term Planning'
+        ],
+        nextStep: 'Principal Architect or VP of Engineering',
+        nextStepDescription: 'The highest levels of technical or organizational leadership await.',
+        skillsToDevelop: [
+          {
+            skill: 'Ecosystem Thinking',
+            why: 'Understanding how your products fit into broader market and technology ecosystems.'
+          },
+          {
+            skill: 'Organizational Leadership',
+            why: 'Leading through others and building systems that enable team success.'
+          }
+        ]
+      }
+    ];
+
+    // Create career stage cards
+    const container = document.getElementById('careerStages');
+    
+    careerStages.forEach((stage) => {
+      const card = document.createElement('div');
+      card.className = 'career-card';
+      
+      card.innerHTML = `
+        <div class="card-header">
+          <span class="card-number">${stage.number}</span>
+        </div>
+        
+        <h2 class="card-title">${stage.title}</h2>
+        <p class="card-description">${stage.description}</p>
+        
+        <div class="card-skills">
+          <div class="skills-section">
+            <div class="skills-label">Core Skills</div>
+            <div class="skills-list">
+              ${stage.coreSkills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+            </div>
+          </div>
+          
+          <div class="skills-section">
+            <div class="skills-label">Supporting Skills</div>
+            <div class="skills-list">
+              ${stage.supportingSkills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-next">
+          <div class="next-title">Next Step</div>
+          <div class="next-role">${stage.nextStep}</div>
+          <div class="next-description">${stage.nextStepDescription}</div>
+        </div>
+        
+        <a href="#" class="card-button">Explore Skills in Detail</a>
+      `;
+      
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>

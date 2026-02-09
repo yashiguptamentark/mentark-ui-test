@@ -1,0 +1,94 @@
+═══════════════════════════════════════════════════════════════
+  🚨 URGENT: FORCE CLEAR BROWSER CACHE - NEXUS CONTENT REMOVAL
+═══════════════════════════════════════════════════════════════
+
+THE PROBLEM:
+Your browser has cached OLD HTML/CSS/JS files. The "Nexus HUD" 
+content doesn't exist in the code anymore - it's 100% browser cache.
+
+═══════════════════════════════════════════════════════════════
+STEP-BY-STEP SOLUTION (DO THIS IN ORDER):
+═══════════════════════════════════════════════════════════════
+
+1. CLOSE ALL BROWSER TABS
+   - Close EVERY tab with localhost:3000
+   - Close the browser completely
+
+2. KILL THE BROWSER PROCESS
+   - Press Ctrl+Shift+Esc (Task Manager)
+   - Find "Chrome" or "Edge" processes
+   - Right-click → End Task (for ALL instances)
+
+3. CLEAR BROWSER CACHE (Choose one method):
+
+   METHOD A - PowerShell (Fastest):
+   --------------------------------
+   Open PowerShell as Administrator and run:
+   
+   # For Chrome:
+   Remove-Item -Recurse -Force "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Cache" -ErrorAction SilentlyContinue
+   
+   # For Edge:
+   Remove-Item -Recurse -Force "$env:LOCALAPPDATA\Microsoft\Edge\User Data\Default\Cache" -ErrorAction SilentlyContinue
+
+   METHOD B - Manual:
+   ------------------
+   - Press Windows Key + R
+   - Type: %LOCALAPPDATA%\Google\Chrome\User Data\Default\Cache
+   - Press Enter
+   - Select ALL files (Ctrl+A)
+   - Delete them (Delete key)
+
+4. RESTART SERVER FRESH:
+   ---------------------
+   cd "C:\Users\Skynet\Desktop\mentark analytics\mentark-analytics-app"
+   Remove-Item -Recurse -Force .next -ErrorAction SilentlyContinue
+   npm run dev
+
+5. USE INCOGNITO MODE (BYPASSES ALL CACHE):
+   -----------------------------------------
+   - Press Ctrl + Shift + N (Chrome) or Ctrl + Shift + P (Edge)
+   - Go to: http://localhost:3000
+   - This WILL work because incognito has NO cache
+
+6. IF STILL NOT WORKING - USE DIFFERENT PORT:
+   ------------------------------------------
+   # Stop current server (Ctrl+C)
+   cd "C:\Users\Skynet\Desktop\mentark analytics\mentark-analytics-app"
+   $env:PORT=3001
+   npm run dev
+   
+   Then go to: http://localhost:3001
+   (Fresh URL = no cache at all)
+
+═══════════════════════════════════════════════════════════════
+WHAT YOU SHOULD SEE (After clearing cache):
+═══════════════════════════════════════════════════════════════
+
+✅ "Mentark Analytics" header with sparkle icon
+✅ "The adaptive diagnostic that thinks like you do." title
+✅ 3 cards: JEE, NEET, Graduate Analytics
+❌ NO PSYCHOMETRICS
+❌ NO TRAJECTORY 72%
+❌ NO IIT BOMBAY CS
+❌ NO Career Vector
+❌ NO Nexus HUD
+
+═══════════════════════════════════════════════════════════════
+QUICK TEST:
+═══════════════════════════════════════════════════════════════
+
+After clearing cache, check:
+1. Page title in browser tab should say "Mentark Diagnostics" (NOT "Nexus HUD")
+2. You should see gradient cards, not dark dashboard
+3. Open DevTools (F12) → Network tab → Check "Disable cache" box
+4. Reload page (Ctrl+R)
+
+═══════════════════════════════════════════════════════════════
+
+The server code is CORRECT. Your browser is serving OLD cached files.
+Follow the steps above and it WILL work.
+
+
+
+

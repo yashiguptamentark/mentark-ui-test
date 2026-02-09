@@ -1,0 +1,32 @@
+═══════════════════════════════════════════════════════════════
+  QUICK FIREWALL FIX FOR PORT 7000
+═══════════════════════════════════════════════════════════════
+
+Your server is running, but Windows Firewall is blocking network access.
+
+STEP 1: Open PowerShell as Administrator
+  • Press Win + X
+  • Click "Windows PowerShell (Admin)" or "Terminal (Admin)"
+  • Click "Yes" when prompted
+
+STEP 2: Run this command:
+  
+  netsh advfirewall firewall add rule name="Next.js Port 7000" dir=in action=allow protocol=TCP localport=7000
+
+STEP 3: Press Enter
+
+STEP 4: Try accessing http://192.168.0.106:7000 again
+
+═══════════════════════════════════════════════════════════════
+
+ALTERNATIVE: Use Windows Firewall GUI
+
+1. Press Win + R, type: wf.msc
+2. Click "Inbound Rules" → "New Rule"
+3. Select "Port" → Next
+4. Select "TCP", enter port: 7000 → Next
+5. Select "Allow the connection" → Next
+6. Check all profiles → Next
+7. Name: "Next.js Port 7000" → Finish
+
+═══════════════════════════════════════════════════════════════

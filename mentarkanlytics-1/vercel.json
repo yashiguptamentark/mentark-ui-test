@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "build": {
+    "env": {
+      "NEXT_TELEMETRY_DISABLED": "1",
+      "TURBOPACK": "0",
+      "NODE_OPTIONS": "--max-old-space-size=4096",
+      "SKIP_ENV_VALIDATION": "true"
+    }
+  },
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "outputDirectory": ".next",
+  "functions": {
+    "src/app/api/export-report/route.ts": {
+      "maxDuration": 60,
+      "memory": 2048
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/404",
+      "destination": "/not-found"
+    },
+    {
+      "source": "/500",
+      "destination": "/error"
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+-- Seed Subjects and Concepts Data
+-- This file contains INSERT statements for all subjects, concepts, and prerequisites
+
+-- Insert Subjects
+INSERT INTO subjects (subject_id, subject_name, branch, year, description, difficulty_level) VALUES
+-- CSE Year 1
+('CSE_Y1_MATHS', 'Mathematics', 'CSE', 1, 'Calculus, Linear Algebra, Discrete Mathematics', 'beginner'),
+('CSE_Y1_PHYSICS', 'Physics', 'CSE', 1, 'Mechanics, Waves, Thermodynamics', 'beginner'),
+('CSE_Y1_PROGRAMMING', 'Programming Fundamentals', 'CSE', 1, 'C/C++, Python Basics', 'beginner'),
+('CSE_Y1_DRAWING', 'Engineering Drawing', 'CSE', 1, 'CAD Basics, Technical Drawing', 'beginner'),
+-- CSE Year 2
+('CSE_Y2_DSA', 'Data Structures & Algorithms', 'CSE', 2, 'Fundamental data structures and algorithm design', 'intermediate'),
+('CSE_Y2_OOP', 'Object-Oriented Programming', 'CSE', 2, 'OOP principles and design patterns', 'intermediate'),
+('CSE_Y2_DBMS', 'Database Management Systems', 'CSE', 2, 'Relational databases and SQL', 'intermediate'),
+('CSE_Y2_WEB', 'Web Development Basics', 'CSE', 2, 'HTML, CSS, JavaScript fundamentals', 'intermediate'),
+-- CSE Year 3
+('CSE_Y3_OS', 'Operating Systems', 'CSE', 3, 'OS concepts and processes', 'advanced'),
+('CSE_Y3_CN', 'Computer Networks', 'CSE', 3, 'Network protocols and architecture', 'advanced'),
+('CSE_Y3_ML', 'Machine Learning Basics', 'CSE', 3, 'Introduction to ML algorithms', 'advanced'),
+('CSE_Y3_SE', 'Software Engineering', 'CSE', 3, 'Software development processes, methodologies, and project management', 'advanced'),
+-- CSE Year 4
+('CSE_Y4_SYSTEM_DESIGN', 'System Design', 'CSE', 4, 'Large-scale system architecture', 'advanced'),
+('CSE_Y4_CYBERSECURITY', 'Cybersecurity', 'CSE', 4, 'Security principles and practices', 'advanced'),
+-- ME Year 1
+('ME_Y1_MATHS', 'Engineering Mathematics', 'ME', 1, 'Calculus, Differential Equations', 'beginner'),
+('ME_Y1_PHYSICS', 'Engineering Physics', 'ME', 1, 'Mechanics, Thermodynamics basics', 'beginner'),
+('ME_Y1_DRAWING', 'Engineering Drawing & CAD', 'ME', 1, 'Technical drawing and CAD software', 'beginner'),
+-- ME Year 2
+('ME_Y2_THERMO', 'Thermodynamics', 'ME', 2, 'Laws of thermodynamics and heat transfer', 'intermediate'),
+('ME_Y2_SOM', 'Strength of Materials', 'ME', 2, 'Stress, strain, and material behavior', 'intermediate'),
+('ME_Y2_MANUFACTURING', 'Manufacturing Processes', 'ME', 2, 'Casting, machining, forming processes', 'intermediate'),
+-- ME Year 3
+('ME_Y3_MACHINE_DESIGN', 'Machine Design', 'ME', 3, 'Design of machine components', 'advanced'),
+('ME_Y3_ROBOTICS', 'Robotics', 'ME', 3, 'Robot kinematics and control', 'advanced'),
+-- ME Year 4
+('ME_Y4_ADV_MFG', 'Advanced Manufacturing', 'ME', 4, 'CNC, additive manufacturing', 'advanced'),
+-- ECE Year 1
+('ECE_Y1_MATHS', 'Engineering Mathematics', 'ECE', 1, 'Calculus, Complex Analysis', 'beginner'),
+('ECE_Y1_CIRCUITS', 'Basic Circuits', 'ECE', 1, 'DC and AC circuit analysis', 'beginner'),
+('ECE_Y1_DIGITAL', 'Digital Logic', 'ECE', 1, 'Boolean algebra and logic gates', 'beginner'),
+-- ECE Year 2
+('ECE_Y2_ANALOG', 'Analog Electronics', 'ECE', 2, 'Diodes, transistors, amplifiers', 'intermediate'),
+('ECE_Y2_DIGITAL', 'Digital Electronics', 'ECE', 2, 'Combinational and sequential circuits', 'intermediate'),
+('ECE_Y2_SIGNALS', 'Signals & Systems', 'ECE', 2, 'Signal processing fundamentals', 'intermediate'),
+-- ECE Year 3
+('ECE_Y3_COMM', 'Communication Systems', 'ECE', 3, 'Analog and digital communications', 'advanced'),
+('ECE_Y3_VLSI', 'VLSI Design', 'ECE', 3, 'Very Large Scale Integration', 'advanced'),
+-- ECE Year 4
+('ECE_Y4_WIRELESS', 'Wireless Communication', 'ECE', 4, 'Wireless systems and protocols', 'advanced'),
+-- EE Year 1
+('EE_Y1_MATHS', 'Engineering Mathematics', 'EE', 1, 'Calculus, Linear Algebra', 'beginner'),
+('EE_Y1_CIRCUITS', 'Basic Electrical Circuits', 'EE', 1, 'DC and AC circuit fundamentals', 'beginner'),
+-- EE Year 2
+('EE_Y2_MACHINES', 'Electrical Machines', 'EE', 2, 'DC and AC machines', 'intermediate'),
+('EE_Y2_POWER', 'Power Systems Basics', 'EE', 2, 'Power generation and transmission', 'intermediate'),
+('EE_Y2_CONTROL', 'Control Systems', 'EE', 2, 'Feedback control fundamentals', 'intermediate'),
+-- EE Year 3
+('EE_Y3_POWER_ADV', 'Advanced Power Systems', 'EE', 3, 'Power system analysis and protection', 'advanced'),
+('EE_Y3_POWER_ELEC', 'Power Electronics', 'EE', 3, 'Power semiconductor devices and converters', 'advanced'),
+-- EE Year 4
+('EE_Y4_SMART_GRID', 'Smart Grids', 'EE', 4, 'Modern power grid systems', 'advanced')
+ON CONFLICT (subject_id) DO UPDATE SET
+  subject_name = EXCLUDED.subject_name,
+  description = EXCLUDED.description,
+  difficulty_level = EXCLUDED.difficulty_level,
+  updated_at = NOW();
+
+-- Insert Concepts (sample - full list would be very long, this is a representative sample)
+-- I'll insert the most important concepts for each subject
+INSERT INTO concepts (concept_id, concept_name, subject_id, description, difficulty_level) VALUES
+-- CSE Year 1 Concepts
+('CSE_Y1_MATHS_CALCULUS', 'Calculus', 'CSE_Y1_MATHS', 'Differential and integral calculus fundamentals', 'beginner'),
+('CSE_Y1_MATHS_LINEAR_ALGEBRA', 'Linear Algebra', 'CSE_Y1_MATHS', 'Vectors, matrices, linear transformations', 'beginner'),
+('CSE_Y1_MATHS_DISCRETE', 'Discrete Mathematics', 'CSE_Y1_MATHS', 'Set theory, logic, graph theory basics', 'beginner'),
+('CSE_Y1_PHYSICS_MECHANICS', 'Mechanics', 'CSE_Y1_PHYSICS', 'Classical mechanics and motion', 'beginner'),
+('CSE_Y1_PHYSICS_WAVES', 'Waves', 'CSE_Y1_PHYSICS', 'Wave motion and properties', 'beginner'),
+('CSE_Y1_PHYSICS_THERMO', 'Thermodynamics', 'CSE_Y1_PHYSICS', 'Heat, energy, and thermodynamic laws', 'beginner'),
+('CSE_Y1_PROG_BASICS', 'Programming Basics', 'CSE_Y1_PROGRAMMING', 'Variables, data types, control structures', 'beginner'),
+('CSE_Y1_PROG_FUNCTIONS', 'Functions & Procedures', 'CSE_Y1_PROGRAMMING', 'Function definition, parameters, recursion', 'beginner'),
+('CSE_Y1_PROG_ARRAYS', 'Arrays & Strings', 'CSE_Y1_PROGRAMMING', 'Array manipulation, string processing', 'beginner'),
+('CSE_Y1_DRAWING_CAD', 'CAD Basics', 'CSE_Y1_DRAWING', 'Computer-aided design fundamentals', 'beginner'),
+('CSE_Y1_DRAWING_TECH', 'Technical Drawing', 'CSE_Y1_DRAWING', 'Orthographic and isometric projections', 'beginner'),
+-- CSE Year 2 Concepts
+('CSE_Y2_DSA_ARRAYS', 'Arrays & Linked Lists', 'CSE_Y2_DSA', 'Linear data structures and their implementations', 'intermediate'),
+('CSE_Y2_DSA_STACKS', 'Stacks & Queues', 'CSE_Y2_DSA', 'LIFO and FIFO data structures', 'intermediate'),
+('CSE_Y2_DSA_TREES', 'Trees & Binary Trees', 'CSE_Y2_DSA', 'Tree structures and traversals', 'intermediate'),
+('CSE_Y2_DSA_GRAPHS', 'Graphs', 'CSE_Y2_DSA', 'Graph representation and algorithms', 'intermediate'),
+('CSE_Y2_DSA_SORTING', 'Sorting & Searching', 'CSE_Y2_DSA', 'Sorting algorithms and search techniques', 'intermediate'),
+('CSE_Y2_DSA_DP', 'Dynamic Programming', 'CSE_Y2_DSA', 'DP techniques and optimization', 'advanced'),
+('CSE_Y2_DSA_GREEDY', 'Greedy Algorithms', 'CSE_Y2_DSA', 'Greedy approach to problem solving', 'intermediate'),
+('CSE_Y2_OOP_CLASSES', 'Classes & Objects', 'CSE_Y2_OOP', 'Encapsulation and class design', 'intermediate'),
+('CSE_Y2_OOP_INHERITANCE', 'Inheritance', 'CSE_Y2_OOP', 'Code reuse and polymorphism', 'intermediate'),
+('CSE_Y2_OOP_POLYMORPHISM', 'Polymorphism', 'CSE_Y2_OOP', 'Runtime and compile-time polymorphism', 'intermediate'),
+('CSE_Y2_DBMS_RELATIONAL', 'Relational Model', 'CSE_Y2_DBMS', 'Tables, keys, and relationships', 'intermediate'),
+('CSE_Y2_DBMS_SQL', 'SQL Queries', 'CSE_Y2_DBMS', 'Querying and data manipulation', 'intermediate'),
+('CSE_Y2_DBMS_NORMALIZATION', 'Normalization', 'CSE_Y2_DBMS', 'Database design and normalization forms', 'intermediate'),
+('CSE_Y2_DBMS_TRANSACTIONS', 'Transactions', 'CSE_Y2_DBMS', 'ACID properties and concurrency', 'intermediate'),
+('CSE_Y2_WEB_HTML', 'HTML & CSS', 'CSE_Y2_WEB', 'Markup and styling', 'beginner'),
+('CSE_Y2_WEB_JS', 'JavaScript Basics', 'CSE_Y2_WEB', 'Client-side scripting', 'intermediate'),
+-- CSE Year 3 Concepts
+('CSE_Y3_OS_PROCESSES', 'Process Management', 'CSE_Y3_OS', 'Process scheduling and synchronization', 'advanced'),
+('CSE_Y3_OS_MEMORY', 'Memory Management', 'CSE_Y3_OS', 'Virtual memory and paging', 'advanced'),
+('CSE_Y3_OS_FILES', 'File Systems', 'CSE_Y3_OS', 'File organization and storage', 'intermediate'),
+('CSE_Y3_CN_OSI', 'OSI & TCP/IP Models', 'CSE_Y3_CN', 'Network layer architecture', 'intermediate'),
+('CSE_Y3_CN_ROUTING', 'Routing Algorithms', 'CSE_Y3_CN', 'Packet routing and switching', 'advanced'),
+('CSE_Y3_CN_PROTOCOLS', 'Network Protocols', 'CSE_Y3_CN', 'HTTP, TCP, UDP, and application protocols', 'advanced'),
+('CSE_Y3_ML_SUPERVISED', 'Supervised Learning', 'CSE_Y3_ML', 'Classification and regression', 'advanced'),
+('CSE_Y3_ML_UNSUPERVISED', 'Unsupervised Learning', 'CSE_Y3_ML', 'Clustering and dimensionality reduction', 'advanced'),
+('CSE_Y3_SE_PROCESS_MODELS', 'Software Process Models', 'CSE_Y3_SE', 'Waterfall, Incremental, Agile, and other development methodologies', 'intermediate'),
+('CSE_Y3_SE_REQUIREMENTS', 'Requirements Engineering', 'CSE_Y3_SE', 'Requirements elicitation, analysis, and Software Requirements Specification (SRS)', 'intermediate'),
+('CSE_Y3_SE_DESIGN', 'Design Engineering', 'CSE_Y3_SE', 'Software design principles, architectural design, and component-level design', 'advanced'),
+('CSE_Y3_SE_TESTING', 'Software Testing', 'CSE_Y3_SE', 'Testing strategies, unit testing, integration testing, and system testing', 'advanced'),
+('CSE_Y3_SE_PROJECT_MGMT', 'Project Management', 'CSE_Y3_SE', 'Planning, scheduling, risk management, quality assurance, and configuration management', 'advanced'),
+-- CSE Year 4 Concepts
+('CSE_Y4_SD_SCALABILITY', 'Scalability', 'CSE_Y4_SYSTEM_DESIGN', 'Horizontal and vertical scaling', 'advanced'),
+('CSE_Y4_SD_DISTRIBUTED', 'Distributed Systems', 'CSE_Y4_SYSTEM_DESIGN', 'Distributed computing principles', 'advanced'),
+('CSE_Y4_SEC_ENCRYPTION', 'Cryptography', 'CSE_Y4_CYBERSECURITY', 'Encryption and security protocols', 'advanced'),
+('CSE_Y4_SEC_NETWORK', 'Network Security', 'CSE_Y4_CYBERSECURITY', 'Security threats and defenses', 'advanced'),
+-- ME Concepts (sample)
+('ME_Y1_MATHS_CALCULUS', 'Calculus', 'ME_Y1_MATHS', 'Differential and integral calculus', 'beginner'),
+('ME_Y1_MATHS_DE', 'Differential Equations', 'ME_Y1_MATHS', 'ODEs and PDEs fundamentals', 'intermediate'),
+('ME_Y1_PHYSICS_MECHANICS', 'Mechanics', 'ME_Y1_PHYSICS', 'Statics and dynamics', 'beginner'),
+('ME_Y1_PHYSICS_THERMO_BASIC', 'Thermodynamics Basics', 'ME_Y1_PHYSICS', 'Heat, temperature, energy basics', 'beginner'),
+('ME_Y1_DRAWING_ORTHO', 'Orthographic Projections', 'ME_Y1_DRAWING', 'Multi-view drawings', 'beginner'),
+('ME_Y1_DRAWING_CAD', 'CAD Software', 'ME_Y1_DRAWING', 'SolidWorks, AutoCAD basics', 'beginner'),
+('ME_Y2_THERMO_LAWS', 'Laws of Thermodynamics', 'ME_Y2_THERMO', 'First, second, third laws', 'intermediate'),
+('ME_Y2_THERMO_ENTROPY', 'Entropy', 'ME_Y2_THERMO', 'Entropy and reversibility', 'intermediate'),
+('ME_Y2_THERMO_CYCLES', 'Thermodynamic Cycles', 'ME_Y2_THERMO', 'Carnot, Rankine, Brayton cycles', 'intermediate'),
+('ME_Y2_SOM_STRESS', 'Stress & Strain', 'ME_Y2_SOM', 'Normal and shear stress', 'intermediate'),
+('ME_Y2_SOM_BENDING', 'Bending Moments', 'ME_Y2_SOM', 'Beam bending and deflection', 'intermediate'),
+('ME_Y2_SOM_TORSION', 'Torsion', 'ME_Y2_SOM', 'Torsional stress and deformation', 'intermediate'),
+('ME_Y2_SOM_BUCKLING', 'Buckling', 'ME_Y2_SOM', 'Column buckling analysis', 'advanced'),
+('ME_Y2_MFG_CASTING', 'Casting', 'ME_Y2_MANUFACTURING', 'Sand casting, investment casting', 'intermediate'),
+('ME_Y2_MFG_MACHINING', 'Machining', 'ME_Y2_MANUFACTURING', 'Turning, milling, drilling', 'intermediate'),
+('ME_Y3_MD_GEARS', 'Gears & Gear Trains', 'ME_Y3_MACHINE_DESIGN', 'Gear design and analysis', 'advanced'),
+('ME_Y3_MD_BEARINGS', 'Bearings', 'ME_Y3_MACHINE_DESIGN', 'Bearing selection and design', 'intermediate'),
+('ME_Y3_ROB_KINEMATICS', 'Kinematics', 'ME_Y3_ROBOTICS', 'Forward and inverse kinematics', 'advanced'),
+('ME_Y3_ROB_CONTROL', 'Robot Control', 'ME_Y3_ROBOTICS', 'Control systems for robots', 'advanced'),
+('ME_Y4_MFG_CNC', 'CNC Machining', 'ME_Y4_ADV_MFG', 'Computer numerical control', 'advanced'),
+('ME_Y4_MFG_ADDITIVE', 'Additive Manufacturing', 'ME_Y4_ADV_MFG', '3D printing and rapid prototyping', 'advanced'),
+-- ECE Concepts (sample)
+('ECE_Y1_MATHS_CALCULUS', 'Calculus', 'ECE_Y1_MATHS', 'Differential and integral calculus', 'beginner'),
+('ECE_Y1_MATHS_COMPLEX', 'Complex Analysis', 'ECE_Y1_MATHS', 'Complex numbers and functions', 'intermediate'),
+('ECE_Y1_CIRC_DC', 'DC Circuits', 'ECE_Y1_CIRCUITS', 'Ohm''s law, KCL, KVL', 'beginner'),
+('ECE_Y1_CIRC_AC', 'AC Circuits', 'ECE_Y1_CIRCUITS', 'AC analysis and phasors', 'intermediate'),
+('ECE_Y1_DIG_BOOLEAN', 'Boolean Algebra', 'ECE_Y1_DIGITAL', 'Logic operations and simplification', 'beginner'),
+('ECE_Y1_DIG_GATES', 'Logic Gates', 'ECE_Y1_DIGITAL', 'AND, OR, NOT, XOR gates', 'beginner'),
+('ECE_Y2_ANALOG_DIODES', 'Diodes & Transistors', 'ECE_Y2_ANALOG', 'Semiconductor devices', 'intermediate'),
+('ECE_Y2_ANALOG_AMPLIFIERS', 'Amplifiers', 'ECE_Y2_ANALOG', 'Op-amps and amplifier circuits', 'intermediate'),
+('ECE_Y2_ANALOG_OSCILLATORS', 'Oscillators', 'ECE_Y2_ANALOG', 'Oscillator circuits and feedback', 'intermediate'),
+('ECE_Y2_DIG_COMBINATIONAL', 'Combinational Circuits', 'ECE_Y2_DIGITAL', 'Multiplexers, decoders, adders', 'intermediate'),
+('ECE_Y2_DIG_SEQUENTIAL', 'Sequential Circuits', 'ECE_Y2_DIGITAL', 'Flip-flops, counters, registers', 'intermediate'),
+('ECE_Y2_SIG_FOURIER', 'Fourier Transform', 'ECE_Y2_SIGNALS', 'Time and frequency domain analysis', 'intermediate'),
+('ECE_Y2_SIG_LTI', 'LTI Systems', 'ECE_Y2_SIGNALS', 'Linear time-invariant systems', 'intermediate'),
+('ECE_Y3_COMM_MODULATION', 'Modulation Techniques', 'ECE_Y3_COMM', 'AM, FM, PM modulation', 'advanced'),
+('ECE_Y3_COMM_DIGITAL', 'Digital Communication', 'ECE_Y3_COMM', 'Digital modulation and coding', 'advanced'),
+('ECE_Y3_VLSI_CMOS', 'CMOS Technology', 'ECE_Y3_VLSI', 'CMOS circuits and layout', 'advanced'),
+('ECE_Y3_VLSI_DESIGN', 'VLSI Design Flow', 'ECE_Y3_VLSI', 'Design methodology and tools', 'advanced'),
+('ECE_Y4_WIRELESS_RADIO', 'Radio Systems', 'ECE_Y4_WIRELESS', 'RF systems and antennas', 'advanced'),
+('ECE_Y4_WIRELESS_PROTOCOLS', 'Wireless Protocols', 'ECE_Y4_WIRELESS', 'WiFi, Bluetooth, cellular protocols', 'advanced'),
+-- EE Concepts (sample)
+('EE_Y1_MATHS_CALCULUS', 'Calculus', 'EE_Y1_MATHS', 'Differential and integral calculus', 'beginner'),
+('EE_Y1_MATHS_LINEAR', 'Linear Algebra', 'EE_Y1_MATHS', 'Matrices and vector spaces', 'beginner'),
+('EE_Y1_CIRC_DC', 'DC Circuit Analysis', 'EE_Y1_CIRCUITS', 'Ohm''s law, network theorems', 'beginner'),
+('EE_Y1_CIRC_AC', 'AC Circuit Analysis', 'EE_Y1_CIRCUITS', 'Phasor analysis, impedance', 'intermediate'),
+('EE_Y2_MACH_DC', 'DC Machines', 'EE_Y2_MACHINES', 'DC motors and generators', 'intermediate'),
+('EE_Y2_MACH_AC', 'AC Machines', 'EE_Y2_MACHINES', 'Induction and synchronous machines', 'intermediate'),
+('EE_Y2_MACH_TRANSFORMER', 'Transformers', 'EE_Y2_MACHINES', 'Transformer operation and design', 'intermediate'),
+('EE_Y2_POWER_GENERATION', 'Power Generation', 'EE_Y2_POWER', 'Thermal, hydro, nuclear power', 'intermediate'),
+('EE_Y2_POWER_TRANSMISSION', 'Transmission Lines', 'EE_Y2_POWER', 'Transmission line parameters', 'intermediate'),
+('EE_Y2_CTRL_BASICS', 'Control System Basics', 'EE_Y2_CONTROL', 'Open-loop and closed-loop systems', 'intermediate'),
+('EE_Y2_CTRL_STABILITY', 'Stability Analysis', 'EE_Y2_CONTROL', 'Routh-Hurwitz, Nyquist criteria', 'advanced'),
+('EE_Y3_POWER_LOAD_FLOW', 'Load Flow Analysis', 'EE_Y3_POWER_ADV', 'Power flow calculations', 'advanced'),
+('EE_Y3_POWER_PROTECTION', 'Protection Systems', 'EE_Y3_POWER_ADV', 'Relays and protection schemes', 'advanced'),
+('EE_Y3_PE_DEVICES', 'Power Devices', 'EE_Y3_POWER_ELEC', 'Thyristors, IGBTs, MOSFETs', 'advanced'),
+('EE_Y3_PE_CONVERTERS', 'Power Converters', 'EE_Y3_POWER_ELEC', 'AC-DC, DC-DC, DC-AC converters', 'advanced'),
+('EE_Y4_GRID_ARCHITECTURE', 'Grid Architecture', 'EE_Y4_SMART_GRID', 'Smart grid infrastructure', 'advanced'),
+('EE_Y4_GRID_RENEWABLE', 'Renewable Integration', 'EE_Y4_SMART_GRID', 'Solar and wind integration', 'advanced')
+ON CONFLICT (concept_id) DO UPDATE SET
+  concept_name = EXCLUDED.concept_name,
+  description = EXCLUDED.description,
+  difficulty_level = EXCLUDED.difficulty_level,
+  updated_at = NOW();
+
+-- Insert Prerequisites
+INSERT INTO concept_prerequisites (concept_id, prerequisite_concept_id) VALUES
+-- CSE Prerequisites
+('CSE_Y2_DSA_ARRAYS', 'CSE_Y1_PROG_ARRAYS'),
+('CSE_Y2_DSA_STACKS', 'CSE_Y2_DSA_ARRAYS'),
+('CSE_Y2_DSA_TREES', 'CSE_Y2_DSA_STACKS'),
+('CSE_Y2_DSA_GRAPHS', 'CSE_Y2_DSA_TREES'),
+('CSE_Y2_DSA_SORTING', 'CSE_Y2_DSA_ARRAYS'),
+('CSE_Y2_DSA_DP', 'CSE_Y2_DSA_GRAPHS'),
+('CSE_Y2_DSA_GREEDY', 'CSE_Y2_DSA_SORTING'),
+('CSE_Y2_OOP_CLASSES', 'CSE_Y1_PROG_FUNCTIONS'),
+('CSE_Y2_OOP_INHERITANCE', 'CSE_Y2_OOP_CLASSES'),
+('CSE_Y2_OOP_POLYMORPHISM', 'CSE_Y2_OOP_INHERITANCE'),
+('CSE_Y2_DBMS_SQL', 'CSE_Y2_DBMS_RELATIONAL'),
+('CSE_Y2_DBMS_NORMALIZATION', 'CSE_Y2_DBMS_RELATIONAL'),
+('CSE_Y2_DBMS_TRANSACTIONS', 'CSE_Y2_DBMS_SQL'),
+('CSE_Y2_WEB_JS', 'CSE_Y1_PROG_BASICS'),
+('CSE_Y3_OS_MEMORY', 'CSE_Y3_OS_PROCESSES'),
+('CSE_Y3_OS_FILES', 'CSE_Y3_OS_MEMORY'),
+('CSE_Y3_CN_ROUTING', 'CSE_Y3_CN_OSI'),
+('CSE_Y3_CN_PROTOCOLS', 'CSE_Y3_CN_ROUTING'),
+('CSE_Y3_ML_SUPERVISED', 'CSE_Y2_DSA_TREES'),
+('CSE_Y3_ML_UNSUPERVISED', 'CSE_Y3_ML_SUPERVISED'),
+('CSE_Y3_SE_REQUIREMENTS', 'CSE_Y3_SE_PROCESS_MODELS'),
+('CSE_Y3_SE_DESIGN', 'CSE_Y3_SE_REQUIREMENTS'),
+('CSE_Y3_SE_TESTING', 'CSE_Y3_SE_DESIGN'),
+('CSE_Y3_SE_PROJECT_MGMT', 'CSE_Y3_SE_PROCESS_MODELS'),
+('CSE_Y4_SD_DISTRIBUTED', 'CSE_Y3_CN_PROTOCOLS'),
+('CSE_Y4_SEC_NETWORK', 'CSE_Y3_CN_PROTOCOLS'),
+-- ME Prerequisites
+('ME_Y1_MATHS_DE', 'ME_Y1_MATHS_CALCULUS'),
+('ME_Y2_THERMO_LAWS', 'ME_Y1_PHYSICS_THERMO_BASIC'),
+('ME_Y2_THERMO_ENTROPY', 'ME_Y2_THERMO_LAWS'),
+('ME_Y2_THERMO_CYCLES', 'ME_Y2_THERMO_ENTROPY'),
+('ME_Y2_SOM_BENDING', 'ME_Y2_SOM_STRESS'),
+('ME_Y2_SOM_TORSION', 'ME_Y2_SOM_BENDING'),
+('ME_Y2_SOM_BUCKLING', 'ME_Y2_SOM_BENDING'),
+('ME_Y3_MD_GEARS', 'ME_Y2_SOM_BENDING'),
+('ME_Y3_MD_BEARINGS', 'ME_Y2_SOM_TORSION'),
+('ME_Y3_ROB_CONTROL', 'ME_Y3_ROB_KINEMATICS'),
+('ME_Y4_MFG_CNC', 'ME_Y2_MFG_MACHINING'),
+-- ECE Prerequisites
+('ECE_Y1_MATHS_COMPLEX', 'ECE_Y1_MATHS_CALCULUS'),
+('ECE_Y1_CIRC_AC', 'ECE_Y1_CIRC_DC'),
+('ECE_Y1_DIG_GATES', 'ECE_Y1_DIG_BOOLEAN'),
+('ECE_Y2_ANALOG_DIODES', 'ECE_Y1_CIRC_AC'),
+('ECE_Y2_ANALOG_AMPLIFIERS', 'ECE_Y2_ANALOG_DIODES'),
+('ECE_Y2_ANALOG_OSCILLATORS', 'ECE_Y2_ANALOG_AMPLIFIERS'),
+('ECE_Y2_DIG_COMBINATIONAL', 'ECE_Y1_DIG_GATES'),
+('ECE_Y2_DIG_SEQUENTIAL', 'ECE_Y2_DIG_COMBINATIONAL'),
+('ECE_Y2_SIG_FOURIER', 'ECE_Y1_MATHS_COMPLEX'),
+('ECE_Y2_SIG_LTI', 'ECE_Y2_SIG_FOURIER'),
+('ECE_Y3_COMM_MODULATION', 'ECE_Y2_SIG_FOURIER'),
+('ECE_Y3_COMM_DIGITAL', 'ECE_Y3_COMM_MODULATION'),
+('ECE_Y3_VLSI_CMOS', 'ECE_Y2_DIG_SEQUENTIAL'),
+('ECE_Y3_VLSI_DESIGN', 'ECE_Y3_VLSI_CMOS'),
+('ECE_Y4_WIRELESS_RADIO', 'ECE_Y3_COMM_DIGITAL'),
+('ECE_Y4_WIRELESS_PROTOCOLS', 'ECE_Y4_WIRELESS_RADIO'),
+-- EE Prerequisites
+('EE_Y1_CIRC_AC', 'EE_Y1_CIRC_DC'),
+('EE_Y2_MACH_DC', 'EE_Y1_CIRC_AC'),
+('EE_Y2_MACH_AC', 'EE_Y2_MACH_DC'),
+('EE_Y2_MACH_TRANSFORMER', 'EE_Y2_MACH_AC'),
+('EE_Y2_POWER_GENERATION', 'EE_Y2_MACH_AC'),
+('EE_Y2_POWER_TRANSMISSION', 'EE_Y2_POWER_GENERATION'),
+('EE_Y2_CTRL_STABILITY', 'EE_Y2_CTRL_BASICS'),
+('EE_Y3_POWER_LOAD_FLOW', 'EE_Y2_POWER_TRANSMISSION'),
+('EE_Y3_POWER_PROTECTION', 'EE_Y3_POWER_LOAD_FLOW'),
+('EE_Y3_PE_CONVERTERS', 'EE_Y3_PE_DEVICES'),
+('EE_Y4_GRID_ARCHITECTURE', 'EE_Y3_POWER_LOAD_FLOW'),
+('EE_Y4_GRID_RENEWABLE', 'EE_Y4_GRID_ARCHITECTURE')
+ON CONFLICT (concept_id, prerequisite_concept_id) DO NOTHING;
+
+
+
+

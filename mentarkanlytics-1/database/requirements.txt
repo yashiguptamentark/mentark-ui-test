@@ -1,0 +1,18 @@
+# Python Requirements for Database Scripts
+# 
+# These scripts use Python standard library only (re, sys, os, io)
+# No external dependencies required.
+#
+# Python 3.7+ is recommended for better UTF-8 support
+#
+# If you need to verify Python is installed:
+#   python --version  (should show Python 3.7+)
+#
+# Note: These scripts are optional utility tools for database migrations.
+# The main application is Node.js/TypeScript and doesn't require Python.
+
+
+
+
+
+

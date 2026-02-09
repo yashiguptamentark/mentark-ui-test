@@ -1,0 +1,13 @@
+# Database connection files
+*.env
+*.env.local
+connection.json
+
+# Backup files
+*.sql.backup
+*.dump
+*.bak
+
+# Log files
+*.log
+

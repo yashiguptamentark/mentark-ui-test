@@ -1,0 +1,33 @@
+I need to add getCsTemplateVariablesY2 function to bscCsAnalyticsTransformer.ts. The function should map Year 2 analytics to template variables used in Year 2 templates.
+
+Looking at Year 2 templates, they use variables like:
+- {{AGE}}
+- {{ADVANCED_FOUNDATIONS_SCORE}}
+- {{ADVANCED_FOUNDATIONS_BAND}}
+- {{SPECIALIZATION_CLARITY}}
+- {{COMPETITIVE_POSITIONING}}
+- {{COMPETITIVE_POSITIONING_BAND}}
+- {{RECOMMENDED_PATH}}
+- {{MTECH_SCORE}}
+- {{JOB_SCORE}}
+- {{FINANCIAL_PRESSURE_LEVEL}}
+- {{HIGHER_STUDIES_INTEREST}}
+- {{RESEARCH_READINESS}}
+- {{RESEARCH_READINESS_BAND}}
+- {{SKILL_BUILDING_MOMENTUM_BAND}}
+- {{CODING_INTERVIEW_READINESS}}
+- {{TRAJECTORY_STATUS}}
+- {{CONFIDENCE_SCORE}}
+- {{AI_ML_AFFINITY}}
+- {{WEB_MOBILE_AFFINITY}}
+- {{MATHEMATICAL_FOUNDATION_CS}}
+- {{GPA_COMPETITIVE_STANDING}}
+- {{CREATIVE_INTEREST}}
+
+I'll add this function after getCsTemplateVariables.
+
+
+
+
+
+
